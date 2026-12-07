@@ -81,7 +81,7 @@ footer{grid-column:1/-1;color:var(--mute);font-size:13px}
       <button data-p="brake" aria-pressed="false">Brake</button>
       <button data-p="hazard" aria-pressed="false">Hazards</button>
     </div>
-    <div class="warn" id="sigwarn" hidden><b>Display only.</b> These imitate signal lamps for shows. A real bar must not replace, or be wired into, the car's own indicators, brake lights or hazards, and must not be mistaken for them on the road.</div>
+    <div class="warn" id="sigwarn" hidden><b>Mirror only.</b> On the car, the bar follows the real indicators, brake lights and hazards through a relay-isolated input. It never replaces or powers them, and the car's own lamps stay the real signals. Check local law before using it on the road.</div>
     <div class="warn" id="warn" hidden><b>Show and off-road only.</b> Red and blue, or red and white, flashing lights are reserved for emergency vehicles. Showing them on a public road is illegal almost everywhere and can be treated as impersonating one.</div>
     <div class="sw" role="group" aria-label="Colour">
       <button data-c="#ff2a1a" aria-pressed="true">Red</button>
@@ -161,8 +161,8 @@ function frame(now) {
     if (!st.on) v = 0;
     else if (st.pattern === "brake") { v = 1; col[i] = BRAKE; }
     else if (st.pattern === "hazard") {
-      // whole bar flashes amber, about 1.5 flashes a second
-      v = (t * 1.5) % 1 < 0.5 ? 1 : 0; col[i] = AMBER;
+      // whole bar flashes red, about 1.5 flashes a second
+      v = (t * 1.5) % 1 < 0.5 ? 1 : 0; col[i] = BRAKE;
     }
     else if (st.pattern === "left" || st.pattern === "right") {
       // sequential amber: fills outward from the centre toward the turn side, then blanks

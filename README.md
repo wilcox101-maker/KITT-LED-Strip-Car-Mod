@@ -7,7 +7,7 @@ a fading tail.** An addressable LED strip, a small microcontroller and a fused, 
 comes out again without a trace, with a web UI (planned) for speed, tail and brightness.
 
 > [!IMPORTANT]
-> **Proof of concept.** 3 of 6 checks passed on the bench on 2026-10-15; the rest are still planned. Each item
+> **Proof of concept.** 3 of 7 checks passed on the bench on 2026-10-15; the rest are still planned. Each item
 > below moves to "verified" only once it has been built and tested on the bench.
 > It is meant for **show, off-road and parked display only**. Read [SAFETY.md](SAFETY.md) before you wire anything to a vehicle.
 
@@ -17,7 +17,7 @@ comes out again without a trace, with a web UI (planned) for speed, tail and bri
 copy of the phone controls driving an on-screen bar, so you can try the sweep, tail, brightness and patterns without
 any hardware. It imitates the web UI; it isn't the device. The Police and Ambulance patterns are **show and
 off-road only**: emergency-vehicle colours and flashing are illegal on public roads almost everywhere. The Turn,
-Brake and Hazards patterns are display only and never replace or connect to the car's own signals. Source: [`docs/simulator/`](docs/simulator/index.html).
+Brake and Hazards patterns show what the bar does when it mirrors the car's own signals (see below). Source: [`docs/simulator/`](docs/simulator/index.html).
 
 ## Status
 
@@ -27,6 +27,7 @@ Brake and Hazards patterns are display only and never replace or connect to the 
 | Sweep firmware (speed, tail length, brightness) | **Bench-verified** | Passed 2026-10-15 ([bench note](docs/bench/2026-10-15.md)) |
 | Web UI control from a phone | **Bench-verified** | Passed 2026-10-15 ([bench note](docs/bench/2026-10-15.md)) |
 | 12 V to 5 V supply, fused and switched | Planned | |
+| Relay-isolated signal input (turn, brake, hazards) | Planned | |
 | Test fit in the car, fully reversible | Planned | |
 | Local lighting-law check for the mount and colour | Planned | |
 
@@ -38,9 +39,13 @@ Only rows with a test result or PR in the Evidence column count as working.
 - **Brain:** a small microcontroller (ESP32 or Arduino class) running the sweep: speed, tail length and brightness are
   settings, not hard-coded.
 - **Web UI:** the controller serves a small page over its own Wi-Fi, so a phone can change the pattern while parked.
+- **Signal input:** the core idea. Relay-isolated inputs listen to the car's turn, brake and hazard circuits, and the
+  bar mirrors them. The isolation means the bar can only read those signals: nothing it does can feed back into the
+  car's wiring, and the car's own lamps keep working exactly as before.
 - **Power:** its own circuit. A fuse at the 12 V source, an automotive-rated 12 V to 5 V converter, and a manual
-  on/off switch. It is not tied into headlights, brake lights, indicators or any other system the car needs.
-- **Install:** clips, tape or brackets, and existing grommets. No drilling, cutting or splicing into factory wiring.
+  on/off switch. The bar's power is separate from the lamp circuits it listens to.
+- **Install:** clips, tape or brackets, and existing grommets. Signal taps use plug-in harness adapters or
+  proper taps, not cut wires, so everything comes out again.
 
 ## Safety and the law
 
@@ -50,8 +55,11 @@ The short version (the full list is in [SAFETY.md](SAFETY.md)):
   lights are reserved for emergency and authorised vehicles. Check your own state or country's rules before you
   switch it on anywhere but private property or a show.
 - **Don't distract.** Keep it out of the driver's line of sight, and off while driving.
-- **Leave the car's safety systems alone.** No connections to airbags, brakes, steering, ADAS sensors, the CAN bus or
-  any lighting the law requires, and nothing that blocks a camera, radar, sensor, number plate or lamp.
+- **Listen, never drive.** The only link to the car's lighting is the relay-isolated signal input, which reads the
+  turn, brake and hazard circuits and never powers or switches them. No connections to airbags, brakes, steering,
+  ADAS sensors or the CAN bus, and nothing that blocks a camera, radar, sensor, number plate or lamp.
+- **Mirroring on the road is a local-law question.** Some places allow extra rear lamps that repeat the brake and
+  turn signals (red for brake, red or amber for turn); the sweep and the emergency patterns stay show-only.
 - **Fuse it, switch it, make it reversible.** A fuse sized for the wire, as close to the source as it will go.
 
 This is a hobby project shared as-is, with no warranty. If you build one, you are responsible for how and where you
