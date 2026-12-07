@@ -7,7 +7,7 @@ a fading tail.** An addressable LED strip, a small microcontroller and a fused, 
 comes out again without a trace, with a web UI (planned) for speed, tail and brightness.
 
 > [!IMPORTANT]
-> **Proof of concept.** 2 of 6 checks passed on the bench on 2026-10-15; the rest are still planned. Each item
+> **Proof of concept.** 3 of 6 checks passed on the bench on 2026-10-15; the rest are still planned. Each item
 > below moves to "verified" only once it has been built and tested on the bench.
 > It is meant for **show, off-road and parked display only**. Read [SAFETY.md](SAFETY.md) before you wire anything to a vehicle.
 
@@ -17,7 +17,7 @@ comes out again without a trace, with a web UI (planned) for speed, tail and bri
 |---|---|---|
 | LED strip and driver chosen and lit on the bench | **Bench-verified** | Passed 2026-10-15 ([bench note](docs/bench/2026-10-15.md)) |
 | Sweep firmware (speed, tail length, brightness) | **Bench-verified** | Passed 2026-10-15 ([bench note](docs/bench/2026-10-15.md)) |
-| Web UI control from a phone | Planned | |
+| Web UI control from a phone | **Bench-verified** | Passed 2026-10-15 ([bench note](docs/bench/2026-10-15.md)) |
 | 12 V to 5 V supply, fused and switched | Planned | |
 | Test fit in the car, fully reversible | Planned | |
 | Local lighting-law check for the mount and colour | Planned | |
