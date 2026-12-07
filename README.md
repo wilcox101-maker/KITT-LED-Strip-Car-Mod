@@ -1,31 +1,69 @@
+![Knight Rider style LED light bar: a sweeping red scanner for show cars, proof of concept](docs/assets/banner.svg)
+
 # Knight Rider style LED light bar
 
-A Knight Rider-style scanning LED strip mod for a car — the sweeping red
-scanner bar, driven by a microcontroller with an addressable LED strip with a WebUI.
+**A Knight Rider style scanner light bar for show cars: a red point of light that sweeps end to end and back, with
+a fading tail.** An addressable LED strip, a small microcontroller and a fused, switched 12 V supply, installed so it
+comes out again without a trace, with a web UI (planned) for speed, tail and brightness.
 
-**Status: new — setup.** Hardware, controller and wiring are still to be chosen; this repo
-starts with its rules and structure so work can begin cleanly.
+> [!IMPORTANT]
+> **Proof of concept, design stage.** Nothing here is bench-verified yet. Parts, firmware and wiring are still being
+> chosen, and each item below moves to "verified" only once it has been built and tested on the bench.
+> It is meant for **show, off-road and parked display only**. Read [SAFETY.md](SAFETY.md) before you wire anything to a vehicle.
 
-## Scope (initial, to firm up)
-- Addressable LED strip (e.g. WS2812B/SK6812 or APA102) running the classic KITT sweep,
-  with brightness and pattern control.
-- A microcontroller driver (Dale's usual ESP32/Arduino toolchain is the likely target).
-- Clean, reversible install into the vehicle's 12 V electrical system — fused, no permanent
-  changes without Dale's say-so.
+## Status
 
-## Layout (to grow)
+| Check | State | Evidence |
+|---|---|---|
+| LED strip and driver chosen and lit on the bench | Planned | |
+| Sweep firmware (speed, tail length, brightness) | Planned | |
+| Web UI control from a phone | Planned | |
+| 12 V to 5 V supply, fused and switched | Planned | |
+| Test fit in the car, fully reversible | Planned | |
+| Local lighting-law check for the mount and colour | Planned | |
+
+Only rows with a test result or PR in the Evidence column count as working.
+
+## How it is meant to work (planned)
+
+- **Light:** an addressable LED strip (WS2812B, SK6812 or APA102 class) in a slim housing.
+- **Brain:** a small microcontroller (ESP32 or Arduino class) running the sweep: speed, tail length and brightness are
+  settings, not hard-coded.
+- **Web UI:** the controller serves a small page over its own Wi-Fi, so a phone can change the pattern while parked.
+- **Power:** its own circuit. A fuse at the 12 V source, an automotive-rated 12 V to 5 V converter, and a manual
+  on/off switch. It is not tied into headlights, brake lights, indicators or any other system the car needs.
+- **Install:** clips, tape or brackets, and existing grommets. No drilling, cutting or splicing into factory wiring.
+
+## Safety and the law
+
+The short version (the full list is in [SAFETY.md](SAFETY.md)):
+
+- **Show, off-road and parked display only.** In many places, red lights that face forward and moving or flashing
+  lights are reserved for emergency and authorised vehicles. Check your own state or country's rules before you
+  switch it on anywhere but private property or a show.
+- **Don't distract.** Keep it out of the driver's line of sight, and off while driving.
+- **Leave the car's safety systems alone.** No connections to airbags, brakes, steering, ADAS sensors, the CAN bus or
+  any lighting the law requires, and nothing that blocks a camera, radar, sensor, number plate or lamp.
+- **Fuse it, switch it, make it reversible.** A fuse sized for the wire, as close to the source as it will go.
+
+This is a hobby project shared as-is, with no warranty. If you build one, you are responsible for how and where you
+use it.
+
+## Repository layout
+
 | Path | What |
 |---|---|
-| `README.md` | This file |
-| `AGENTS.md` / `CLAUDE.md` | Rules for AI collaborators and this project's place in the org |
 | `firmware/` | Controller firmware (to be added) |
-| `hardware/` | Wiring, power, strip selection, bill of materials (to be added) |
-| `docs/` | Notes and decisions (to be added) |
+| `hardware/` | Wiring, power, parts list (to be added) |
+| `docs/` | Notes, decisions and art (`docs/assets/`) |
+| `SAFETY.md` | Vehicle-safety and legal notes |
 
-## Place in the org
-Part of Dale's project org under the **Claudius Maximus** overseer; a standalone project
-(not under the Redux Manager). Shared support is available from the **Custom Hardware Design**
-project. Roles to be defined.
+## Credits and licence
 
-## Licence
-To be chosen by Dale.
+By [wilcox101-maker](https://github.com/wilcox101-maker). Part names (WS2812B, SK6812, APA102, ESP32, Arduino) are
+used only to say what it works with; they belong to their owners, and this project isn't affiliated with any of them.
+
+Fan-made and unofficial. "Knight Rider" is named only to describe the look; this project is not affiliated with,
+sponsored or endorsed by the show's rights holders, and uses none of their logos, artwork or audio.
+
+Licence: {{LICENCE}}
