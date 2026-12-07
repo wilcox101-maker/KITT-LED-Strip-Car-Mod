@@ -1,7 +1,7 @@
-# KITT LED Strip Car Mod
+# Knight Rider style LED light bar
 
-A Knight Rider "KITT"-style scanning LED strip mod for a car — the sweeping red
-scanner bar, driven by a microcontroller with an addressable LED strip.
+A Knight Rider-style scanning LED strip mod for a car — the sweeping red
+scanner bar, driven by a microcontroller with an addressable LED strip with a WebUI.
 
 **Status: new — setup.** Hardware, controller and wiring are still to be chosen; this repo
 starts with its rules and structure so work can begin cleanly.
