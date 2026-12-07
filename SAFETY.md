@@ -12,9 +12,9 @@ not as legal advice or a certified design.
   - **Flashing, oscillating or moving lights** are commonly restricted to emergency, utility and other authorised
     vehicles.
   - **Extra lamps** must not be mistaken for, or hide, the lamps the law requires.
-  - **Turn, Brake and Hazards patterns** imitate signal lamps for shows. Never use them in place of the car's own
-    indicators, brake lights or hazards, never wire them to those circuits, and never show them on the road where
-    they could be mistaken for real signals.
+  - **Turn, Brake and Hazards mirroring** adds extra signal lamps. Where the law allows that, they must face the
+    rear, use the right colours (red for brake; red or amber for turn, as your rules say), follow the car's real
+    signals exactly, and never replace the car's own lamps.
   - **Red and blue, or red and white, flashing together** are emergency-vehicle signals. Showing them where they
     could be mistaken for police or an ambulance can be treated as impersonating an emergency vehicle. The Police and
     Ambulance patterns are for shows, off-road and private property only: never on a public road.
@@ -34,7 +34,8 @@ Make **no connection** to, and do not block or move:
 - airbags, seat-belt pretensioners, brakes, ABS, steering or stability control;
 - driver-assist cameras, radar and parking sensors (front grilles and bumpers often hide them);
 - the CAN bus, OBD-II port or any control module;
-- headlights, brake lights, indicators, reversing lights or the number-plate lamp;
+- headlights, reversing lights or the number-plate lamp;
+- the brake, turn and hazard circuits, **except** through the relay-isolated signal input in section 4a;
 - the airflow through the grille and radiator.
 
 ## 4. Power and wiring
@@ -49,6 +50,21 @@ Make **no connection** to, and do not block or move:
   spikes and dips a car produces (cranking, load dump).
 - **Mount** it securely so it can't come loose at speed, and keep it away from heat and moving parts.
 - **Reversible:** no drilling or cutting. Note every connection so it can come out again cleanly.
+
+## 4a. Reading the car's signals (relay isolated)
+
+The bar is meant to follow the car's turn, brake and hazard signals. It may only **listen** to them:
+
+- **Isolate.** Each signal drives a relay coil or optocoupler input; the bar's side of the relay or opto is a
+  separate circuit. Nothing from the bar can reach the car's lamp wiring.
+- **Don't load the circuit.** The input should draw only a few milliamps, so the car's lamps, bulb-out warnings and
+  flash rate stay normal. If the dash shows a bulb-out warning or the indicators flash fast, disconnect and rethink.
+- **Fuse the tap** close to where it joins the lamp circuit, sized for the thin signal wire.
+- **Tap cleanly:** plug-in harness adapters or proper taps at the lamp connector; never cut, strip or splice factory
+  wires, and never tap airbag, ABS or CAN wiring.
+- **Fail safe:** if the bar or its input fails, the car's own lamps must keep working as if it weren't there. Test
+  that before driving.
+- **Check it on every start:** brake, both indicators and hazards, with someone watching the car's own lamps.
 
 ## 5. Before you switch it on
 
