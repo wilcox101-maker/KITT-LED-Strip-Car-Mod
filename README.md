@@ -16,7 +16,8 @@ comes out again without a trace, with a web UI (planned) for speed, tail and bri
 [**Open the simulator**](https://wilcox101-maker.github.io/Knight-Rider-Style-LED-light-bar/simulator/): a browser
 copy of the phone controls driving an on-screen bar, so you can try the sweep, tail, brightness and patterns without
 any hardware. It imitates the web UI; it isn't the device. The Police and Ambulance patterns are **show and
-off-road only**: emergency-vehicle colours and flashing are illegal on public roads almost everywhere. Source: [`docs/simulator/`](docs/simulator/index.html).
+off-road only**: emergency-vehicle colours and flashing are illegal on public roads almost everywhere. The Turn,
+Brake and Hazards patterns are display only and never replace or connect to the car's own signals. Source: [`docs/simulator/`](docs/simulator/index.html).
 
 ## Status
 

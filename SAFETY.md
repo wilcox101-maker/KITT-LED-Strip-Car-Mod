@@ -12,6 +12,9 @@ not as legal advice or a certified design.
   - **Flashing, oscillating or moving lights** are commonly restricted to emergency, utility and other authorised
     vehicles.
   - **Extra lamps** must not be mistaken for, or hide, the lamps the law requires.
+  - **Turn, Brake and Hazards patterns** imitate signal lamps for shows. Never use them in place of the car's own
+    indicators, brake lights or hazards, never wire them to those circuits, and never show them on the road where
+    they could be mistaken for real signals.
   - **Red and blue, or red and white, flashing together** are emergency-vehicle signals. Showing them where they
     could be mistaken for police or an ambulance can be treated as impersonating an emergency vehicle. The Police and
     Ambulance patterns are for shows, off-road and private property only: never on a public road.

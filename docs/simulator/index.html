@@ -32,7 +32,7 @@ input[type=range]{width:100%;accent-color:#ff5a2a;height:28px}
 .seg+.seg{margin-top:8px}
 .warn{margin-top:10px;border:1px solid var(--amb);color:var(--amb);border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.45}
 .sw button:disabled{opacity:.35;cursor:not-allowed}
-.seg button,.sw button{flex:1;font:inherit;font-size:14px;padding:10px 0;border-radius:12px;border:1px solid #3a2a2c;background:transparent;color:var(--mute);cursor:pointer;min-height:44px}
+.seg button,.sw button{flex:1;font:inherit;font-size:13.5px;padding:10px 0;border-radius:12px;border:1px solid #3a2a2c;background:transparent;color:var(--mute);cursor:pointer;min-height:44px}
 .seg button[aria-pressed=true]{border-color:#ff7a2e;color:#ffd27a;background:#2a1416}
 .sw{display:flex;gap:8px;margin-top:12px}
 .sw button[aria-pressed=true]{border-color:#ff7a2e;color:#ffd27a;background:#2a1416}
@@ -75,6 +75,13 @@ footer{grid-column:1/-1;color:var(--mute);font-size:13px}
       <button data-p="police" aria-pressed="false">Police</button>
       <button data-p="ambulance" aria-pressed="false">Ambulance</button>
     </div>
+    <div class="seg" role="group" aria-label="Signal patterns, display only">
+      <button data-p="left" aria-pressed="false">◀ Turn</button>
+      <button data-p="right" aria-pressed="false">Turn ▶</button>
+      <button data-p="brake" aria-pressed="false">Brake</button>
+      <button data-p="hazard" aria-pressed="false">Hazards</button>
+    </div>
+    <div class="warn" id="sigwarn" hidden><b>Display only.</b> These imitate signal lamps for shows. A real bar must not replace, or be wired into, the car's own indicators, brake lights or hazards, and must not be mistaken for them on the road.</div>
     <div class="warn" id="warn" hidden><b>Show and off-road only.</b> Red and blue, or red and white, flashing lights are reserved for emergency vehicles. Showing them on a public road is illegal almost everywhere and can be treated as impersonating one.</div>
     <div class="sw" role="group" aria-label="Colour">
       <button data-c="#ff2a1a" aria-pressed="true">Red</button>
@@ -118,10 +125,13 @@ function group(sel, key, attr) {
   }
 }
 const EMERGENCY = {police: ["#ff2a1a", "#2a5bff"], ambulance: ["#ff2a1a", "#f4f1ea"]};
+const SIGNAL = {left: 1, right: 1, brake: 1, hazard: 1};
+const AMBER = "#ff9a1f", BRAKE = "#ff1a0a";
 function modes() {
-  const em = st.pattern in EMERGENCY;
+  const em = st.pattern in EMERGENCY, sg = st.pattern in SIGNAL;
   $("warn").hidden = !em;
-  for (const b of document.querySelectorAll(".sw button")) b.disabled = em;
+  $("sigwarn").hidden = !sg;
+  for (const b of document.querySelectorAll(".sw button")) b.disabled = em || sg;
 }
 group(".seg button", "pattern", "p");
 group(".sw button", "color", "c");
@@ -149,6 +159,17 @@ function frame(now) {
     let v;
     col[i] = null;
     if (!st.on) v = 0;
+    else if (st.pattern === "brake") { v = 1; col[i] = BRAKE; }
+    else if (st.pattern === "hazard") {
+      // whole bar flashes amber, about 1.5 flashes a second
+      v = (t * 1.5) % 1 < 0.5 ? 1 : 0; col[i] = AMBER;
+    }
+    else if (st.pattern === "left" || st.pattern === "right") {
+      // sequential amber: fills outward from the centre toward the turn side, then blanks
+      const ph = (t * 1.5) % 1, half = n / 2;
+      const k = st.pattern === "left" ? (half - 1 - i) : (i - half);   // 0 at the centre, growing outward
+      v = (k >= 0 && ph < 0.7 && k < half * ph / 0.6) ? 1 : 0; col[i] = AMBER;
+    }
     else if (st.pattern in EMERGENCY) {
       // two halves take turns, each with a double flash; one full cycle takes st.speed seconds
       const ph = (t / st.speed) % 1, left = i < n / 2, half = left ? ph : (ph + 0.5) % 1;
