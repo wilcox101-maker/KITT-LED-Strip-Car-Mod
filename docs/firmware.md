@@ -18,8 +18,10 @@ bar, settings saved to flash), GPIO mode pins and a speed pot. OTA updates on Wi
 
 The firmware has seven active-LOW inputs (four turn, brake, two mode pins) meant for relay contacts to GND.
 Unwired, they read inactive and the bar runs as a stand-alone show bar.
-**Connecting them to the car's indicator or brake circuits conflicts with [SAFETY.md](../SAFETY.md) §1 and §3 and
-is Dale's decision** (AGENTS.md hard rules). Until he decides, treat them as bench / show-switch inputs only.
+The design intent is that the bar **listens** to the car's turn, brake and hazard circuits through relay or
+optocoupler isolation, so it mirrors the car's own lamps and never powers or switches them: follow
+[SAFETY.md](../SAFETY.md) §4a for that wiring. Wiring them into a particular car is the owner's decision (AGENTS.md
+hard rules); until then, treat them as bench / show-switch inputs.
 Never put 5 V or 12 V on any GPIO.
 
 ## Boards
@@ -55,10 +57,10 @@ token netsave reboot`. Reboot is refused while a brake or turn input is active. 
 
 ## History (this design chat, 2026-11-16 to 2026-11-17)
 
-- **Rev 1** (Dale's original): review found the brake pin didn't override Police/First Responder, flasher
+- **Rev 1** (the owner's original): review found the brake pin didn't override Police/First Responder, flasher
   off-phases dropped back to the scanner, the pot overwrote remote speed, the trail never showed, Serial blocked,
   Wi-Fi blocked boot, and the 5 V input wiring note would damage the MCU.
-- **Rev 2:** all review fixes; inputs changed to relay contact to GND with pull-ups (Dale: "Relay interface to
+- **Rev 2:** all review fixes; inputs changed to relay contact to GND with pull-ups (owner: "Relay interface to
   vehicle").
 - **Rev 3:** live LED bar and a settings panel in the web UI; settings saved to flash.
 - **Rev 4:** Network tab (status, scan, Wi-Fi/AP/hostname/OTA/API-key settings, protected reboot).

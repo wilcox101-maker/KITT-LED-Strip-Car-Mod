@@ -14,10 +14,13 @@ comes out again without a trace, with a web UI (planned) for speed, tail and bri
 ## Try the web UI simulator
 
 [**Open the simulator**](https://wilcox101-maker.github.io/KITT-LED-Strip-Car-Mod/simulator/): a browser
-copy of the phone controls driving an on-screen bar, so you can try the sweep, tail, brightness and patterns without
-any hardware. It imitates the web UI; it isn't the device. The Police and Ambulance patterns are **show and
-off-road only**: emergency-vehicle colours and flashing are illegal on public roads almost everywhere. The Turn,
-Brake and Hazards patterns show what the bar does when it mirrors the car's own signals (see below). Source: [`docs/simulator/`](docs/simulator/index.html).
+port of the firmware's effects (rev 5) driving an on-screen bar, so you can try the sweep and the car-signal
+mirroring without any hardware. Toggle the Left, Right, Brake and Hazards inputs to see what the bar does when it
+mirrors the car's own signals (brake wins over hazards, then turns, as in the firmware). The Police and First
+Responder modes are **show and off-road only**: emergency-vehicle colours and flashing are illegal on public roads
+almost everywhere. It imitates the firmware; it isn't the device, and the firmware has not been bench-tested yet.
+The device's own web page, with a simulated device, is in [`docs/firmware-ui-preview/`](docs/firmware-ui-preview/index.html).
+Source: [`docs/simulator/`](docs/simulator/index.html).
 
 ## Status
 
