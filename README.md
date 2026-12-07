@@ -11,6 +11,12 @@ comes out again without a trace, with a web UI (planned) for speed, tail and bri
 > below moves to "verified" only once it has been built and tested on the bench.
 > It is meant for **show, off-road and parked display only**. Read [SAFETY.md](SAFETY.md) before you wire anything to a vehicle.
 
+## Try the web UI simulator
+
+[**Open the simulator**](https://wilcox101-maker.github.io/Knight-Rider-Style-LED-light-bar/simulator/): a browser
+copy of the phone controls driving an on-screen bar, so you can try the sweep, tail, brightness and patterns without
+any hardware. It imitates the web UI; it isn't the device. Source: [`docs/simulator/`](docs/simulator/index.html).
+
 ## Status
 
 | Check | State | Evidence |
@@ -55,7 +61,7 @@ use it.
 |---|---|
 | `firmware/` | Controller firmware (to be added) |
 | `hardware/` | Wiring, power, parts list (to be added) |
-| `docs/` | Notes, decisions and art (`docs/assets/`) |
+| `docs/` | Notes, bench results (`docs/bench/`), art (`docs/assets/`) and the web UI simulator (`docs/simulator/`) |
 | `SAFETY.md` | Vehicle-safety and legal notes |
 
 ## Credits and licence
