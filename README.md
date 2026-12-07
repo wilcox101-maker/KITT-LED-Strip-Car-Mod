@@ -13,7 +13,7 @@ comes out again without a trace, with a web UI (planned) for speed, tail and bri
 
 ## Try the web UI simulator
 
-[**Open the simulator**](https://wilcox101-maker.github.io/Knight-Rider-Style-LED-light-bar/simulator/): a browser
+[**Open the simulator**](https://wilcox101-maker.github.io/KITT-LED-Strip-Car-Mod/simulator/): a browser
 copy of the phone controls driving an on-screen bar, so you can try the sweep, tail, brightness and patterns without
 any hardware. It imitates the web UI; it isn't the device. The Police and Ambulance patterns are **show and
 off-road only**: emergency-vehicle colours and flashing are illegal on public roads almost everywhere. The Turn,
