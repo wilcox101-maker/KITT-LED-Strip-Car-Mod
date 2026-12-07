@@ -12,7 +12,9 @@ not as legal advice or a certified design.
   - **Flashing, oscillating or moving lights** are commonly restricted to emergency, utility and other authorised
     vehicles.
   - **Extra lamps** must not be mistaken for, or hide, the lamps the law requires.
-  - **Red and blue together** can be read as impersonating an emergency vehicle. Never use them together.
+  - **Red and blue, or red and white, flashing together** are emergency-vehicle signals. Showing them where they
+    could be mistaken for police or an ambulance can be treated as impersonating an emergency vehicle. The Police and
+    Ambulance patterns are for shows, off-road and private property only: never on a public road.
 - Check your own state, province or country's vehicle code, or ask the agency that inspects vehicles there. If the
   answer isn't clear, keep it for shows and off-road use.
 
