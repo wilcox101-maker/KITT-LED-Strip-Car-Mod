@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KnightRider Front</title>
+  <style>
+    body{font-family:sans-serif;background:#111;color:#eee;margin:0;padding:12px;text-align:center}
+    h2{margin:6px 0 10px}
+    h3{margin:4px 0 12px;font-size:.85em;color:#999;text-transform:uppercase;letter-spacing:.1em}
+    .card{background:#1b1b1b;border-radius:14px;padding:14px;margin:10px auto;max-width:720px}
+    #bar{display:flex;gap:2px;padding:10px 8px;background:#050505;border-radius:10px;border:1px solid #333}
+    #bar div{flex:1;height:26px;border-radius:2px;background:#161616;transition:background .05s}
+    .ends{display:flex;justify-content:space-between;font-size:.75em;color:#777;margin-top:5px}
+    #act{color:#eee;font-weight:bold;letter-spacing:.05em}
+    .pills{margin-top:8px}
+    .pills span{display:inline-block;padding:4px 10px;margin:3px;border-radius:999px;background:#262626;color:#666;font-size:.8em}
+    .pills span.on{background:#c00;color:#fff}
+    .pills span.amb.on{background:#f80;color:#000}
+    .pills span.gp.on{background:#2d5fd0;color:#fff}
+    button{font-size:1.15em;padding:12px 20px;margin:6px;border:none;border-radius:12px;min-width:110px;cursor:pointer}
+    .n{background:#555;color:#fff}.p{background:#c00;color:#fff}.f{background:#f80;color:#000}
+    .g{background:#333;color:#eee;font-size:.95em;min-width:0}
+    input[type=range]{width:85%;margin:6px 0}
+    #status{font-size:.95em;color:#0f0;min-height:1.3em;margin:10px 0 0}
+    table{width:100%;border-collapse:collapse;font-size:.9em}
+    td{padding:6px 4px;border-bottom:1px solid #262626;text-align:left}
+    td.v{width:100px}
+    td.u{color:#777;width:56px;font-size:.85em}
+    td input[type=number]{width:84px;padding:6px;border-radius:6px;border:1px solid #444;background:#0d0d0d;color:#eee;font-size:1em}
+    td input.chg{border-color:#f80}
+    #dirty{color:#f80;font-size:.85em;min-height:1.2em}
+    .info{font-size:.8em;color:#888;margin:8px 0 0}
+    .tabs{display:flex;max-width:720px;margin:0 auto 4px;background:#1b1b1b;border-radius:12px;padding:4px}
+    .tabs a{flex:1;padding:10px;border-radius:9px;color:#aaa;text-decoration:none;font-weight:bold}
+    .tabs a.on{background:#c00;color:#fff}
+    .kv td:first-child{color:#999;width:40%}
+    .kv td{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+    .form{text-align:left}
+    .form label{display:block;font-size:.85em;color:#aaa;margin:12px 0 4px}
+    .form input[type=text],.form input[type=password]{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#0d0d0d;color:#eee;font-size:1em}
+    .row{display:flex;gap:8px;align-items:center}
+    .row input{flex:1}
+    .row button{margin:0}
+    .hint{font-size:.78em;color:#777;margin:4px 0 0}
+    #scanres button{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left;background:#262626;color:#eee;font-size:.95em;padding:10px 12px}
+    #scanres .sig{color:#8c8}
+    .warnline{color:#f80;font-size:.85em;min-height:1.2em;margin:8px 0 0}
+    #netmsg{min-height:1.3em;color:#0f0;font-size:.95em}
+    #netmsg.err{color:#f55}
+    .danger{background:#5a1a1a;color:#fdd}
+  </style>
+</head>
+<body>
+  <h2>KnightRider Front</h2>
+  <div class="tabs"><a href="#lights" id="t_lights" class="on">Lights</a><a href="#network" id="t_network">Network</a></div>
+
+  <div id="v_lights">
+  <div class="card">
+    <div id="bar"></div>
+    <div class="ends"><span>0 &middot; Left</span><span id="act">--</span><span id="lastIdx">-- &middot; Right</span></div>
+    <div class="pills">
+      <span id="i_brk">BRAKE</span><span id="i_lf" class="amb">LF</span><span id="i_lr" class="amb">LR</span><span id="i_rf" class="amb">RF</span><span id="i_rr" class="amb">RR</span><span id="i_gp7" class="gp">GP7 Police</span><span id="i_gp8" class="gp">GP8 1st Resp</span>
+    </div>
+  </div>
+  <div class="card" style="border:1px dashed #555">
+    <h3>Preview only &middot; simulate vehicle inputs</h3>
+    <label><input type="checkbox" id="x_brk"> Brake</label> &nbsp;
+    <label><input type="checkbox" id="x_l"> Left turn</label> &nbsp;
+    <label><input type="checkbox" id="x_r"> Right turn</label> &nbsp;
+    <label><input type="checkbox" id="x_h"> Hazard</label> &nbsp;
+    <label><input type="checkbox" id="x_p"> GP7</label> &nbsp;
+    <label><input type="checkbox" id="x_f"> GP8</label>
+    <p class="info">Simulated Pico running the rev 4 effect, command and network logic. This panel is not in the firmware page.</p>
+  </div>
+
+  <div class="card">
+    <div>
+      <button class="n" onclick="send('mode=N')">Normal</button>
+      <button class="p" onclick="send('mode=P')">Police</button>
+      <button class="f" onclick="send('mode=F')">1st Resp</button>
+    </div>
+    <p>Brightness: <span id="bv">128</span></p>
+    <input id="bri" type="range" min="0" max="255" value="128"
+           oninput="$('bv').innerText=this.value"
+           onchange="send('b='+this.value)">
+    <p>Speed: <span id="sv">28</span> ms <span id="ssrc" style="color:#777"></span></p>
+    <input id="spd" type="range" min="10" max="70" value="28"
+           oninput="$('sv').innerText=this.value"
+           onchange="send('s='+this.value)">
+    <p id="status">Status: --</p>
+  </div>
+
+  <div class="card">
+    <h3>Settings</h3>
+    <table id="settings"></table>
+    <p id="dirty"></p>
+    <button class="g" onclick="send('save')">Save to flash</button>
+    <button class="g" onclick="send('defaults')">Restore defaults</button>
+    <p class="info" id="hw"></p>
+  </div>
+  </div>
+
+  <div id="v_network" hidden>
+    <div class="card">
+      <h3>Connection</h3>
+      <table class="kv" id="netst"></table>
+      <p class="warnline" id="netwarn"></p>
+    </div>
+
+    <div class="card form">
+      <h3 style="text-align:center">Home Wi-Fi</h3>
+      <label for="n_ssid">Network name (SSID)</label>
+      <div class="row"><input type="text" id="n_ssid" maxlength="32" autocomplete="off" placeholder="None - Access Point only"><button class="g" id="scanbtn" onclick="scan()">Scan</button></div>
+      <div id="scanres"></div>
+      <label for="n_wpass">Password</label>
+      <input type="password" id="n_wpass" maxlength="63" autocomplete="new-password" placeholder="unchanged">
+      <p class="hint" id="h_wpass"></p>
+      <p class="hint">If the board can't join within 10 seconds at power-up, it starts its own Access Point instead.</p>
+      <button class="g" onclick="forget()">Forget network</button>
+    </div>
+
+    <div class="card form">
+      <h3 style="text-align:center">Access Point</h3>
+      <label for="n_apssid">Access Point name</label>
+      <input type="text" id="n_apssid" maxlength="32" autocomplete="off">
+      <label for="n_appass">Access Point password (8-63 characters)</label>
+      <input type="password" id="n_appass" maxlength="63" autocomplete="new-password" placeholder="unchanged">
+    </div>
+
+    <div class="card form">
+      <h3 style="text-align:center">Device &amp; security</h3>
+      <label for="n_host">Hostname (OTA port, Bluetooth name, name.local)</label>
+      <input type="text" id="n_host" maxlength="31" autocomplete="off">
+      <label for="n_otapass">OTA upload password</label>
+      <input type="password" id="n_otapass" maxlength="32" autocomplete="new-password" placeholder="unchanged">
+      <label for="n_token">Web API key</label>
+      <div class="row"><input type="text" id="n_token" maxlength="32" autocomplete="off" placeholder="unchanged" oninput="tokenEdited=true"><button class="g" onclick="clearToken()">Remove</button></div>
+      <p class="hint" id="h_token"></p>
+    </div>
+
+    <div class="card">
+      <p id="netmsg"></p>
+      <button class="g" onclick="saveNet(false)">Save</button>
+      <button class="p" onclick="saveNet(true)">Save &amp; reboot</button>
+      <button class="g danger" onclick="rebootNow()">Reboot</button>
+      <p class="info">Wi-Fi, Access Point, hostname and OTA changes apply after a reboot. A new API key applies straight away.
+        Reboot is refused while a brake or turn input is active, because the lights go off while it restarts.</p>
+    </div>
+  </div>
+
+  <script>
+  // ===== Simulated device for preview (mirrors rev 3 firmware logic) =====
+  (function(){
+    var N=60, SPMIN=10, SPMAX=70;
+    var DEF={brightness:128,scannerSpeed:28,eye:4,fade:60,trail:7,amb:36,brk:25,haz:220,fl:110,hold:800,deb:20,pot:1,dead:40,ma:3500};
+    var TABLE=[
+      ['eye','Scanner eye width (each side)','LEDs',1,10],['fade','Scanner trail fade per step','0-255',5,250],
+      ['trail','Amber trail length','LEDs',1,20],['amb','Amber step time','ms',10,200],
+      ['brk','Brake expansion step','ms',5,200],['haz','Hazard blink interval','ms',50,1000],
+      ['fl','Police / 1st Resp flash interval','ms',30,1000],['hold','Turn signal hold-off','ms',300,2000],
+      ['deb','Input debounce','ms',5,200],['pot','Speed pot enabled','on/off',0,1],
+      ['dead','Pot deadband','counts',5,500],['ma','Strip power limit @ 5V','mA',500,10000]];
+    var cfg=JSON.parse(JSON.stringify(DEF)), saved=JSON.parse(JSON.stringify(DEF));
+    var dirty=false, src='pot', forceMode='NORMAL', activeMode='NORMAL', last='SCAN', first=true;
+    var leds=[]; for(var i=0;i<N;i++) leds.push([0,0,0]);
+    var sc={pos:30,dir:1,t:0}, am={pos:30,t:0}, bk={lvl:0,t:0}, fl={on:false,t:0};
+    var lastHigh={l:-1e9,r:-1e9};
+    function X(id){return document.getElementById(id).checked;}
+    function clear(){for(var i=0;i<N;i++)leds[i]=[0,0,0];}
+    function fill(a,b,c){for(var i=a;i<b;i++)leds[i]=c.slice();}
+    function ins(now){
+      var h=X('x_h'), l=X('x_l')||h, r=X('x_r')||h;
+      if(l) lastHigh.l=now; if(r) lastHigh.r=now;
+      var L=(now-lastHigh.l)<cfg.hold, R=(now-lastHigh.r)<cfg.hold;
+      return {brk:X('x_brk'),lf:L,lr:L,rf:R,rr:R,gp7:X('x_p'),gp8:X('x_f')};
+    }
+    function select(now){
+      var s=ins(now); var left=s.lf||s.lr, right=s.rf||s.rr, haz=s.lf&&s.lr&&s.rf&&s.rr;
+      activeMode=s.gp7?'POLICE':s.gp8?'1stRESP':forceMode;
+      if(s.brk) return 'BRAKE'; if(haz) return 'HAZARD'; if(left&&right) return 'BRAKE';
+      if(left) return 'LEFT'; if(right) return 'RIGHT';
+      if(activeMode==='POLICE') return 'POLICE'; if(activeMode==='1stRESP') return '1stRESP';
+      return 'SCAN';
+    }
+    function frame(){
+      var now=performance.now(), e=select(now), ent=first||e!==last;
+      if(e!=='SCAN'||ent) clear();
+      if(ent){ if(e==='BRAKE'){bk.lvl=0;bk.t=now;} else if(e==='LEFT'||e==='RIGHT'){am.pos=N/2;am.t=now;}
+               else if(e==='HAZARD'||e==='POLICE'||e==='1stRESP'){fl.on=true;fl.t=now;} }
+      if(e==='SCAN'){
+        if(now-sc.t>=cfg.scannerSpeed){ sc.t=now; var k=(255-cfg.fade)/256;
+          for(var i=0;i<N;i++) leds[i]=leds[i].map(function(v){return Math.floor(v*k);});
+          sc.pos+=sc.dir; if(sc.pos>=N){sc.pos=N-1;sc.dir=-1;} else if(sc.pos<0){sc.pos=0;sc.dir=1;} }
+        for(var i=-cfg.eye;i<=cfg.eye;i++){var x=sc.pos+i; if(x>=0&&x<N){var a=Math.abs(i),v=a===0?255:a===1?200:a===2?130:60; leds[x]=[Math.max(leds[x][0],v),0,0];}}
+      } else if(e==='LEFT'||e==='RIGHT'){
+        var d=e==='LEFT'?-1:1;
+        if(now-am.t>=cfg.amb){am.t=now; am.pos+=d; if(d>0&&am.pos>=N)am.pos=N/2; if(d<0&&am.pos<0)am.pos=N/2;}
+        for(var i=-cfg.trail;i<=0;i++){var x=am.pos+i*d; if(x>=0&&x<N){var v=Math.max(40,255-Math.abs(i)*30); leds[x]=[v,Math.floor(v/3),0];}}
+      } else if(e==='BRAKE'){
+        if(bk.lvl<N/2+3&&now-bk.t>=cfg.brk){bk.t=now;bk.lvl++;}
+        var c=N/2, a0=Math.max(0,c-bk.lvl), a1=Math.min(N-1,c+bk.lvl); fill(a0,a1+1,[255,0,0]);
+      } else {
+        var iv=e==='HAZARD'?cfg.haz:cfg.fl; if(now-fl.t>=iv){fl.t=now;fl.on=!fl.on;}
+        if(e==='HAZARD'){ if(fl.on) fill(0,N,[255,0,0]); }
+        else if(e==='POLICE'){ var A=Math.floor(N/2); fill(0,A,fl.on?[255,0,0]:[0,0,255]); fill(A,N,fl.on?[0,0,255]:[255,0,0]); }
+        else fill(0,N,fl.on?[255,0,0]:[255,255,255]);
+      }
+      last=e; first=false;
+    }
+    setInterval(frame,8);
+    function status(){return 'Mode:'+forceMode+(activeMode!==forceMode?'(GPIO:'+activeMode+')':'')+' Act:'+last+' Bri:'+cfg.brightness+' Spd:'+cfg.scannerSpeed+'('+src+')'+(dirty?' *unsaved':'');}
+    function isU(s){return /^\d{1,5}$/.test(s);}
+    function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+    function cmd(c){
+      c=(c||'').trim().toLowerCase(); if(!c) return 'Empty command';
+      if(c==='status') return status();
+      if(c==='wifi') return 'Net:'+(netAct.ssid?'WiFi 192.168.1.87':'AP 192.168.42.1')+' Host:'+netAct.host;
+      if(c==='config') return TABLE.map(function(t){return t[0]+'='+cfg[t[0]];}).join(' ');
+      if(c==='save'){saved=JSON.parse(JSON.stringify(cfg)); dirty=false; return 'OK Saved';}
+      if(c==='defaults'){cfg=JSON.parse(JSON.stringify(DEF)); src='set'; dirty=true; return 'OK Defaults loaded (send save to keep)';}
+      var eq=c.indexOf('='); if(eq<1) return 'ERR Unknown command';
+      var k=c.slice(0,eq).trim(), v=c.slice(eq+1).trim();
+      if(k==='mode'){ var m=v.charAt(0);
+        if(m==='n'){forceMode='NORMAL';return 'OK Mode=NORMAL';} if(m==='p'){forceMode='POLICE';return 'OK Mode=POLICE';}
+        if(m==='f'){forceMode='1stRESP';return 'OK Mode=1stRESP';} return v?'ERR Unknown mode':'ERR Bad mode'; }
+      if(k==='b'){ if(!isU(v)) return 'ERR Bad brightness (0-255)'; cfg.brightness=clamp(+v,0,255); dirty=true; return 'OK Brightness='+cfg.brightness; }
+      if(k==='s'){ if(!isU(v)) return 'ERR Bad speed (10-70)'; cfg.scannerSpeed=clamp(+v,SPMIN,SPMAX); src='set'; dirty=true; return 'OK Speed='+cfg.scannerSpeed; }
+      for(var i=0;i<TABLE.length;i++){ var t=TABLE[i]; if(k===t[0]){
+        if(!isU(v)) return 'ERR Bad value for '+k+' ('+t[3]+'-'+t[4]+')';
+        cfg[k]=clamp(+v,t[3],t[4]); dirty=true; return 'OK '+k+'='+cfg[k]; } }
+      return 'ERR Unknown command';
+    }
+    function hex(n){return ('0'+n.toString(16).toUpperCase()).slice(-2);}
+    function resp(body){return Promise.resolve({ok:true,text:function(){return Promise.resolve(body);},json:function(){return Promise.resolve(JSON.parse(body));}});}
+
+    // ---- simulated network side ----
+    var NDEF={ssid:'',wpass:'',apssid:'KnightRider-Front',appass:'knight123',host:'KnightRider-Front',otapass:'knightota',token:''};
+    var net=JSON.parse(JSON.stringify(NDEF)), netAct=JSON.parse(JSON.stringify(NDEF)), netDirty=false;
+    var bootT=performance.now(), rebootUntil=0, scanUntil=0, scanned=false;
+    var FAKE=[{s:'Wilcox-Home',r:-48,o:0},{s:'Wilcox-Home-5G',r:-61,o:0},{s:'Garage-Ext',r:-70,o:0},{s:'xfinitywifi',r:-79,o:1},{s:'NETGEAR42',r:-86,o:0}];
+    function needReboot(){return ['ssid','wpass','apssid','appass','host','otapass'].some(function(k){return net[k]!==netAct[k];});}
+    function okSsid(s,e){return s.length?s.length<=32:e;}
+    function okWpa(s,e){return s.length?(s.length>=8&&s.length<=63):e;}
+    function okHost(s){return /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,29}[A-Za-z0-9])?$/.test(s);}
+    function okSec(s,e){return s.length?/^[A-Za-z0-9._-]{1,32}$/.test(s):e;}
+    function vehActive(){var s=ins(performance.now()); return s.brk||s.lf||s.lr||s.rf||s.rr;}
+    function reboot(){ if(vehActive()) return 'ERR Brake/turn input active - reboot refused';
+      rebootUntil=performance.now()+4500; setTimeout(function(){netAct=JSON.parse(JSON.stringify(net)); bootT=performance.now();},4500); return 'OK Rebooting in 2 s'; }
+    function tok(q){return !net.token||q.get('k')===net.token;}
+    function netJson(){
+      var sta=!!netAct.ssid, up=Math.floor((performance.now()-bootT)/1000);
+      return JSON.stringify({mode:sta?'STA':'AP',ssid:sta?netAct.ssid:netAct.apssid,ip:sta?'192.168.1.87':'192.168.42.1',gw:sta?'192.168.1.1':'192.168.42.1',
+        mask:'255.255.255.0',rssi:sta?-52:0,mac:'28:CD:C1:0A:3F:B2',host:netAct.host,ble:'advertising',up:up,heap:142336,
+        cfg:{ssid:net.ssid,apssid:net.apssid,host:net.host,wpass:net.wpass?1:0,appass:1,otapass:1,token:net.token?1:0},
+        dirty:netDirty?1:0,reboot:needReboot()?1:0,defaultPw:(netAct.appass==='knight123'||netAct.otapass==='knightota')?1:0});
+    }
+    function netCfg(q){
+      var ssid=(q.has('ssid')?q.get('ssid'):net.ssid).trim(), wp=q.get('wpass')||'', ap=(q.has('apssid')?q.get('apssid'):net.apssid).trim(),
+          app=q.get('appass')||'', host=(q.has('host')?q.get('host'):net.host).trim(), ota=q.get('otapass')||'', nt=q.has('newtoken'), t=(q.get('newtoken')||'').trim();
+      if(!okSsid(ssid,true)) return 'ERR Wi-Fi name must be 0-32 characters';
+      if(wp&&!okWpa(wp,false)) return 'ERR Wi-Fi password must be 8-63 characters';
+      if(!okSsid(ap,false)) return 'ERR AP name must be 1-32 characters';
+      if(app&&!okWpa(app,false)) return 'ERR AP password must be 8-63 characters';
+      if(!okHost(host)) return 'ERR Hostname: 1-31 letters, digits or -';
+      if(ota&&!okSec(ota,false)) return 'ERR OTA password: 1-32 of A-Z a-z 0-9 - _ .';
+      if(nt&&!okSec(t,true)) return 'ERR API key: 0-32 of A-Z a-z 0-9 - _ .';
+      var changed=ssid!==net.ssid; net.ssid=ssid;
+      if(!ssid) net.wpass=''; else if(wp) net.wpass=wp; else if(changed) net.wpass='';
+      net.apssid=ap; if(app) net.appass=app; net.host=host; if(ota) net.otapass=ota; if(nt) net.token=t;
+      netDirty=false;
+      if(q.get('action')==='savereboot'){ if(!needReboot()) return 'OK Saved (nothing needs a reboot)';
+        return reboot().indexOf('OK')===0?'OK Saved - rebooting in 2 s':'OK Saved - reboot refused while brake/turn input is active'; }
+      return needReboot()?'OK Saved - reboot to apply':'OK Saved';
+    }
+
+    window.fetch=function(url,opts){
+      var u=new URL(url,'http://192.168.42.1'), p=u.pathname, post=opts&&opts.method==='POST';
+      var q=post?new URLSearchParams(opts.body):u.searchParams;
+      if(performance.now()<rebootUntil) return Promise.reject(new Error('offline'));
+      if(p==='/net') return resp(netJson());
+      if(p==='/netcfg') return resp(tok(q)?netCfg(q):'ERR Bad key');
+      if(p==='/reboot') return resp(tok(q)?reboot():'ERR Bad key');
+      if(p==='/scan'){
+        if(post){ if(!tok(q)) return resp('ERR Bad key'); scanUntil=performance.now()+2200; scanned=true; return resp('{"state":"running"}'); }
+        if(!scanned) return resp('{"state":"idle"}');
+        if(performance.now()<scanUntil) return resp('{"state":"running"}');
+        return resp(JSON.stringify({state:'done',nets:FAKE}));
+      }
+      if(p==='/cmd' && !tok(q)) return resp('ERR Bad key');
+      if(p==='/cmd') return resp(cmd(u.searchParams.get('c')));
+      if(p==='/status') return resp(status());
+      if(p==='/leds') return resp(leds.map(function(c){return hex(c[0])+hex(c[1])+hex(c[2]);}).join(''));
+      if(p==='/state'){ var s=ins(performance.now()); return resp(JSON.stringify({bri:cfg.brightness,spd:cfg.scannerSpeed,src:src,mode:forceMode,active:activeMode,act:last,dirty:dirty?1:0,
+        in:{brk:+s.brk,lf:+s.lf,lr:+s.lr,rf:+s.rf,rr:+s.rr,gp7:+s.gp7,gp8:+s.gp8},txt:status()})); }
+      if(p==='/config') return resp(JSON.stringify({board:'rp2040',leds:N,pin:14,chip:'WS2812B',order:'GRB',speedMin:SPMIN,speedMax:SPMAX,net:'AP 192.168.42.1',
+        settings:TABLE.map(function(t){return {k:t[0],l:t[1],u:t[2],min:t[3],max:t[4],v:cfg[t[0]],d:DEF[t[0]]};})}));
+      return resp('Not found');
+    };
+  })();
+  </script>
+  <script>
+    var K=new URLSearchParams(location.search).get('k')||'';
+    var cells=[], N=0, BRI=128;
+    function $(i){return document.getElementById(i);}
+    function send(c){
+      return fetch('/cmd?c='+encodeURIComponent(c)+'&k='+encodeURIComponent(K))
+        .then(function(r){return r.text();})
+        .then(function(t){
+          $('status').innerText=t;
+          if(t.indexOf('OK')===0 && !/^(mode|b|s)=/i.test(c)) loadConfig();
+          pollState();
+        })
+        .catch(function(){$('status').innerText='Error';});
+    }
+    function buildBar(n){
+      var b=$('bar'); b.innerHTML=''; cells=[];
+      for(var i=0;i<n;i++){var d=document.createElement('div'); d.title='LED '+i; b.appendChild(d); cells.push(d);}
+      $('lastIdx').innerHTML=(n-1)+' &middot; Right';
+    }
+    function loadConfig(){
+      fetch('/config').then(function(r){return r.json();}).then(function(c){
+        if(c.leds!==N){N=c.leds; buildBar(N);}
+        $('spd').min=c.speedMin; $('spd').max=c.speedMax;
+        $('hw').innerText=(c.board?c.board.toUpperCase()+' · ':'')+c.leds+' x '+c.chip+' ('+c.order+') on GPIO '+c.pin+' · '+c.net;
+        var t=$('settings'); t.innerHTML='';
+        c.settings.forEach(function(s){
+          var tr=document.createElement('tr'), inp;
+          var td1=document.createElement('td'); td1.innerText=s.l; td1.title='Command: '+s.k+'=  (default '+s.d+')';
+          var td2=document.createElement('td'); td2.className='v';
+          var td3=document.createElement('td'); td3.className='u'; td3.innerText=s.u;
+          inp=document.createElement('input');
+          if(s.min===0 && s.max===1){
+            inp.type='checkbox'; inp.checked=s.v===1;
+            inp.onchange=function(){send(s.k+'='+(inp.checked?1:0));};
+          }else{
+            inp.type='number'; inp.min=s.min; inp.max=s.max; inp.value=s.v;
+            if(s.v!==s.d) inp.className='chg';
+            inp.onchange=function(){send(s.k+'='+inp.value);};
+          }
+          td2.appendChild(inp); tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); t.appendChild(tr);
+        });
+      }).catch(function(){});
+    }
+    function pill(id,on){$(id).className=$(id).className.replace(/ ?on/g,'')+(on?' on':'');}
+    function pollState(){
+      fetch('/state').then(function(r){return r.json();}).then(function(s){
+        BRI=s.bri;
+        var b=$('bri'), p=$('spd');
+        if(document.activeElement!==b){b.value=s.bri; $('bv').innerText=s.bri;}
+        if(document.activeElement!==p){p.value=s.spd; $('sv').innerText=s.spd;}
+        $('ssrc').innerText='('+(s.src==='pot'?'from pot':'set')+')';
+        $('act').innerText=s.act;
+        $('status').innerText=s.txt;
+        pill('i_brk',s.in.brk); pill('i_lf',s.in.lf); pill('i_lr',s.in.lr); pill('i_rf',s.in.rf);
+        pill('i_rr',s.in.rr); pill('i_gp7',s.in.gp7); pill('i_gp8',s.in.gp8);
+        $('dirty').innerText=s.dirty?'Unsaved changes - press Save to keep them after power-off':'';
+      }).catch(function(){});
+    }
+    // ---------- Views ----------
+    function route(){
+      var net=(location.hash==='#network');
+      $('v_lights').hidden=net; $('v_network').hidden=!net;
+      $('t_lights').className=net?'':'on'; $('t_network').className=net?'on':'';
+      if(net) loadNet(true);
+    }
+    window.addEventListener('hashchange',route);
+
+    // ---------- Network ----------
+    var tokenEdited=false, rebootWatch=null;
+    function netMsg(t){ var m=$('netmsg'); m.innerText=t; m.className=(t.indexOf('ERR')===0)?'err':''; }
+    function fmtUp(s){ var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+      return (d?d+'d ':'')+(d||h?h+'h ':'')+m+'m'; }
+    function sigText(r){ if(!r) return '--'; var q=r>=-55?'excellent':r>=-67?'good':r>=-75?'fair':'weak'; return r+' dBm ('+q+')'; }
+    function row(k,v){ return '<tr><td>'+k+'</td><td>'+v+'</td></tr>'; }
+    function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function loadNet(fill){
+      return fetch('/net').then(function(r){return r.json();}).then(function(s){
+        var modes={STA:'Home Wi-Fi',AP:'Access Point',CONNECTING:'Connecting...',RECONNECTING:'Reconnecting...',FAILED:'Wi-Fi failed',OFF:'Off'};
+        var h=row('Mode',modes[s.mode]||s.mode)+row(s.mode==='AP'?'AP name':'Network',esc(s.ssid||'--'))+
+          row('IP address',s.ip||'--')+row('Gateway',s.gw||'--')+row('Subnet',s.mask||'--');
+        if(s.mode==='STA'||s.mode==='RECONNECTING') h+=row('Signal',sigText(s.rssi));
+        h+=row('Hostname',esc(s.host)+' <span style="color:#777">('+esc(s.host).toLowerCase()+'.local)</span>')+
+          row('MAC',s.mac)+row('Bluetooth',s.ble)+row('Uptime',fmtUp(s.up))+row('Free memory',Math.round(s.heap/1024)+' KB');
+        $('netst').innerHTML=h;
+        var w=[];
+        if(s.dirty) w.push('Unsaved network changes.');
+        else if(s.reboot) w.push('Saved settings differ from what is running - reboot to apply.');
+        if(s.defaultPw) w.push('Default AP or OTA password in use - change it below.');
+        if(!s.cfg.token) w.push('No API key set - anyone who can join this network can change settings.');
+        $('netwarn').innerText=w.join(' ');
+        if(fill){
+          $('n_ssid').value=s.cfg.ssid; $('n_apssid').value=s.cfg.apssid; $('n_host').value=s.cfg.host;
+          $('n_wpass').value=''; $('n_appass').value=''; $('n_otapass').value=''; $('n_token').value=''; tokenEdited=false;
+          $('n_wpass').placeholder=s.cfg.wpass?'unchanged (set)':'none (open network)';
+          $('h_wpass').innerText='Leave blank to keep the saved password.';
+          $('n_appass').placeholder='unchanged (set)';
+          $('n_otapass').placeholder='unchanged (set)';
+          $('n_token').placeholder=s.cfg.token?'unchanged (set)':'none';
+          $('h_token').innerText=s.cfg.token?'Open the page as http://'+(s.ip||'<ip>')+'/?k=YOURKEY to use it.':'Recommended: set a key so only you can change settings.';
+        }
+      });
+    }
+    function post(path,p){
+      p.append('k',K);
+      return fetch(path,{method:'POST',body:p}).then(function(r){return r.text();});
+    }
+    function scan(){
+      var b=$('scanbtn'), out=$('scanres'); b.disabled=true; b.innerText='Scanning'; out.innerHTML='';
+      var tries=0, done=function(){b.disabled=false; b.innerText='Scan';};
+      post('/scan',new URLSearchParams({start:'1'})).then(function(){
+        (function poll(){
+          fetch('/scan').then(function(r){return r.json();}).then(function(s){
+            if(s.state==='running' && ++tries<25){ setTimeout(poll,600); return; }
+            done();
+            if(s.state!=='done'){ out.innerHTML='<p class="hint">Scan failed. Scanning may not work while the board is running its own Access Point.</p>'; return; }
+            if(!s.nets.length){ out.innerHTML='<p class="hint">No networks found.</p>'; return; }
+            s.nets.sort(function(a,b){return b.r-a.r;});
+            s.nets.forEach(function(n){
+              var btn=document.createElement('button');
+              btn.innerHTML='<span>'+esc(n.s)+(n.o?' <span style="color:#777">(open)</span>':'')+'</span><span class="sig">'+n.r+' dBm</span>';
+              btn.onclick=function(){ $('n_ssid').value=n.s; out.innerHTML=''; $('n_wpass').value=''; $('n_wpass').placeholder=n.o?'none (open network)':'enter password'; if(!n.o) $('n_wpass').focus(); };
+              out.appendChild(btn);
+            });
+          }).catch(function(){done(); out.innerHTML='<p class="hint">Scan failed.</p>';});
+        })();
+      }).catch(done);
+    }
+    function forget(){ $('n_ssid').value=''; $('n_wpass').value=''; netMsg('Network cleared - press Save to apply. The board will run as an Access Point.'); }
+    function clearToken(){ $('n_token').value=''; tokenEdited=true; netMsg('API key will be removed when you press Save.'); }
+    function saveNet(reboot){
+      var p=new URLSearchParams();
+      p.append('ssid',$('n_ssid').value.trim());
+      if($('n_wpass').value) p.append('wpass',$('n_wpass').value);
+      p.append('apssid',$('n_apssid').value.trim());
+      if($('n_appass').value) p.append('appass',$('n_appass').value);
+      p.append('host',$('n_host').value.trim());
+      if($('n_otapass').value) p.append('otapass',$('n_otapass').value);
+      var newKey=$('n_token').value.trim();
+      if(tokenEdited) p.append('newtoken',newKey);
+      p.append('action',reboot?'savereboot':'save');
+      post('/netcfg',p).then(function(t){
+        netMsg(t);
+        if(t.indexOf('OK')!==0) return;
+        if(tokenEdited){ K=newKey; tokenEdited=false; }
+        if(t.indexOf('rebooting')>=0) watchReboot(); else loadNet(true);
+      }).catch(function(){netMsg('ERR No response from device');});
+    }
+    function rebootNow(){
+      post('/reboot',new URLSearchParams()).then(function(t){ netMsg(t); if(t.indexOf('OK')===0) watchReboot(); })
+        .catch(function(){netMsg('ERR No response from device');});
+    }
+    function watchReboot(){
+      var t0=Date.now(); clearInterval(rebootWatch);
+      netMsg('Rebooting... If the Wi-Fi settings changed, reconnect your phone to the new network and reopen this page.');
+      rebootWatch=setInterval(function(){
+        if(Date.now()-t0<3000) return;
+        fetch('/net').then(function(r){ if(!r.ok) throw 0; clearInterval(rebootWatch); netMsg('Device is back online.'); loadNet(true); loadConfig(); })
+          .catch(function(){ if(Date.now()-t0>60000){ clearInterval(rebootWatch); netMsg('Device did not come back on this network - it may now be on a different one.'); } });
+      },1500);
+    }
+    setInterval(function(){ if(!$('v_network').hidden) loadNet(false).catch(function(){}); },3000);
+
+    function pollLeds(){
+      if(document.hidden || !cells.length || $('v_lights').hidden){setTimeout(pollLeds,400); return;}
+      fetch('/leds').then(function(r){return r.text();}).then(function(h){
+        var n=Math.min(cells.length, Math.floor(h.length/6));
+        var k=0.25+0.75*BRI/255;   // approximate on-screen brightness
+        for(var i=0;i<n;i++){
+          var r=parseInt(h.substr(i*6,2),16), g=parseInt(h.substr(i*6+2,2),16), bl=parseInt(h.substr(i*6+4,2),16);
+          var c=cells[i];
+          if(r|g|bl){
+            var col='rgb('+Math.round(r*k)+','+Math.round(g*k)+','+Math.round(bl*k)+')';
+            c.style.background=col; c.style.boxShadow='0 0 8px '+col;
+          }else{c.style.background=''; c.style.boxShadow='';}
+        }
+      }).catch(function(){}).then(function(){setTimeout(pollLeds,120);});
+    }
+    loadConfig(); pollState(); pollLeds(); route();
+    setInterval(pollState,1000);
+  </script>
+</body>
+</html>
