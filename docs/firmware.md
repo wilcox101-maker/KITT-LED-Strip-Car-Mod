@@ -16,12 +16,11 @@ bar, settings saved to flash), GPIO mode pins and a speed pot. OTA updates on Wi
 
 ## Vehicle inputs: see SAFETY.md first
 
-The firmware has seven active-LOW inputs (four turn, brake, two mode pins) meant for relay contacts to GND.
-Unwired, they read inactive and the bar runs as a stand-alone show bar.
-The design intent is that the bar **listens** to the car's turn, brake and hazard circuits through relay or
-optocoupler isolation, so it mirrors the car's own lamps and never powers or switches them: follow
-[SAFETY.md](../SAFETY.md) §4a for that wiring. Wiring them into a particular car is the owner's decision (AGENTS.md
-hard rules); until then, treat them as bench / show-switch inputs.
+The firmware has seven active-LOW inputs (four turn, brake, two mode pins), each a GPIO pulled up and active when
+closed to GND. Unwired, they read inactive and the bar runs as a stand-alone show bar.
+These are **GPIO assignments left to the maker** to use as needed (owner, 2026-12-08; see
+[the decision](../notes/decision-2026-12-08-gpio-inputs.md)). The firmware makes no choice about relays or vehicle
+signals. If you connect them to a car, follow [SAFETY.md](../SAFETY.md).
 Never put 5 V or 12 V on any GPIO.
 
 ## Boards
