@@ -1,0 +1,16 @@
+name: hostcheck
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  hostcheck:
+    name: Firmware host compile check (all boards, stubs only)
+    runs-on: ubuntu-24.04
+    # Host-only: compiles firmware/KnightRiderFront against API stubs for every board config.
+    # Not a real build, flash or bench test.
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/hostcheck/check.sh
