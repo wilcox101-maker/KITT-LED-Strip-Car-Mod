@@ -18,8 +18,8 @@ bar, settings saved to flash), GPIO mode pins and a speed pot. OTA updates on Wi
 
 The firmware has seven active-LOW inputs (four turn, brake, two mode pins), each a GPIO pulled up and active when
 closed to GND. Unwired, they read inactive and the bar runs as a stand-alone show bar.
-These are **GPIO assignments left to the maker** to use as needed (owner, 2026-12-09; see
-[the decision](../notes/decision-2026-12-09-gpio-inputs.md)). The firmware makes no choice about relays or vehicle
+These are **GPIO assignments left to the maker** to use as needed (owner, 2026-12-08; see
+[the decision](../notes/decision-2026-12-08-gpio-inputs.md)). The firmware makes no choice about relays or vehicle
 signals. If you connect them to a car, follow [SAFETY.md](../SAFETY.md).
 Never put 5 V or 12 V on any GPIO.
 

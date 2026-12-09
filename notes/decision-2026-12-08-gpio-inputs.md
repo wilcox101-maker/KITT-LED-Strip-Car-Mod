@@ -1,6 +1,6 @@
-# Decision 2026-12-09: turn/brake inputs are maker-assigned GPIO
+# Decision 2026-12-08: turn/brake inputs are maker-assigned GPIO
 
-Dale, 2026-12-09 (answering the vehicle-inputs yes/no in the handoff): "Leave them as GPIO assignments that are left
+Dale, 2026-12-08 (answering the vehicle-inputs yes/no in the handoff): "Leave them as GPIO assignments that are left
 to the maker to utilize as needed"
 
 - The firmware's seven active-LOW inputs stay as GPIO assignments with no relay or vehicle-signal design built in.
