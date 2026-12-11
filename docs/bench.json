@@ -1,0 +1,10 @@
+{
+  "schema": "benchtested/1",
+  "_note": "Bench status for project cards on benchtested.dev and benchtestlab.dev, which read this file from the default branch. Update it when a bench or release result changes, from recorded results only. status = what has been checked; next = what comes next (optional); chip = a short badge.",
+  "project": "LED light bar",
+  "updated": "2026-12-11",
+  "status": "Proof of concept: 3 of 7 checks passed on the bench (2026-10-15). Show, off-road and parked display only.",
+  "next": "12 V power, in-car fit and the law check are still planned.",
+  "chip": "Bench 3/7",
+  "source": "docs/bench/2026-10-15.md"
+}
