@@ -237,7 +237,7 @@
     var NDEF={ssid:'',wpass:'',apssid:'KnightRider-Front',appass:'knight123',host:'KnightRider-Front',otapass:'knightota',token:''};
     var net=JSON.parse(JSON.stringify(NDEF)), netAct=JSON.parse(JSON.stringify(NDEF)), netDirty=false;
     var bootT=performance.now(), rebootUntil=0, scanUntil=0, scanned=false;
-    var FAKE=[{s:'Wilcox-Home',r:-48,o:0},{s:'Wilcox-Home-5G',r:-61,o:0},{s:'Garage-Ext',r:-70,o:0},{s:'xfinitywifi',r:-79,o:1},{s:'NETGEAR42',r:-86,o:0}];
+    var FAKE=[{s:'Maker-Home',r:-48,o:0},{s:'Maker-Home-5G',r:-61,o:0},{s:'Garage-Ext',r:-70,o:0},{s:'xfinitywifi',r:-79,o:1},{s:'NETGEAR42',r:-86,o:0}];
     function needReboot(){return ['ssid','wpass','apssid','appass','host','otapass'].some(function(k){return net[k]!==netAct[k];});}
     function okSsid(s,e){return s.length?s.length<=32:e;}
     function okWpa(s,e){return s.length?(s.length>=8&&s.length<=63):e;}
