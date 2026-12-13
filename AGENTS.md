@@ -19,6 +19,9 @@ in the same convention as the owner's other repos.
 - **Read-only first.** Inspect and propose, then change only with approval.
 - **No secrets, ever.** No tokens, keys, passwords or account numbers.
 - **Notes are facts.** Record what the owner said or what was measured; mark guesses as such.
+- **Source first** (the owner, 2026-12-13): before any test, bench step, fix or design choice, read the primary source
+  (LED, controller and part datasheets, vehicle wiring references, upstream library code) and check how other projects
+  solved it; cite both. Nothing that rests on a guess runs.
 - **Safety:** LED strips and 12 V automotive wiring must be fused and reversible; never wire into
   anything safety-related (brakes, airbags, steering, lighting the law requires) without the owner's
   explicit decision.
